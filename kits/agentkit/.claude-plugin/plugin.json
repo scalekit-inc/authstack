@@ -1,7 +1,7 @@
 {
   "name": "agentkit",
   "description": "Give your AI agent authenticated access to Gmail, Slack, Salesforce, and 1,100+ connectors with 55,000+ tools. OAuth flows, token vault, and tool discovery handled — write agent logic, not auth plumbing.",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "author": {
     "name": "Scalekit Inc.",
     "email": "hi@scalekit.com"

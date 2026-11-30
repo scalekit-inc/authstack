@@ -2,6 +2,15 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
+## Unreleased: agentkit 2.4.1
+
+### Changed
+
+- agentkit: `setup-tool-pack` creates a pack folder: a new folder named after the pack, inside the current directory, holding an `AGENTS.md` (use case, tools, starter prompt) and a `CLAUDE.md` that imports it. Claude Code registers the pack from inside that folder, and the first run starts there.
+- agentkit: `setup-tool-pack` tells the user to run every command in a separate terminal window, at each step that has one, so the wizard session stays open.
+- agentkit: `setup-tool-pack` speaks only about the agent it runs in: its own commands, menus and file names, with no steps for other agents.
+- agentkit: `setup-tool-pack` adds the Scalekit MCP server directly in agents the CLI doesn't set up (Grok and others): `grok mcp add`, a generic `mcpServers` entry, or the `mcp-remote` bridge, from `references/clients.md`. Grok also gets a tool pack snippet.
+
 ## Unreleased: agentkit 2.4.0
 
 ### Added
