@@ -30,7 +30,7 @@ Fill `<name>`, `<url>` and `<token>` with the pack name, its `mcp_server_url` an
 claude mcp add --transport http <name> <url> --header "Authorization: Bearer <token>"
 ```
 
-Run it from inside the home folder: the default local scope ties the pack to that folder. Confirm with `claude mcp list` from the same folder.
+Run it from inside the pack folder: the default local scope ties the pack to that folder. Confirm with `claude mcp list` from the same folder.
 
 ## Claude (claude.ai or Desktop)
 
@@ -56,7 +56,7 @@ Keep the real token out of shared repositories.
 
 ## Grok
 
-Run from inside the home folder; `--scope project` writes `.grok/config.toml` there, so the pack loads in that folder:
+Run from inside the pack folder; `--scope project` writes `.grok/config.toml` there, so the pack loads in that folder:
 
 ```bash
 grok mcp add --scope project --transport http <name> <url> --header "Authorization: Bearer <token>"

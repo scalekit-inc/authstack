@@ -103,15 +103,15 @@ The token is a secret. It appears once, inside the Stage 7 snippet.
 
 **Done when:** a token and its `expires_at` are in hand.
 
-## Stage 7: Give the pack a home folder and add it
+## Stage 7: Create the pack folder and add the pack
 
-The pack gets its own **home folder**: a new folder named after the pack, inside the current directory (`./<pack name>/`). The user starts the agent there to use the pack. When the folder already exists, reuse it. A chat app with no file access (Claude Desktop, claude.ai) has no home folder: skip it there and in Stage 8.
+In the current directory, create a new folder named after the pack: `./<pack name>/`. This is the **pack folder**. The demo runs there: the pack is added for it, its files go in it, and the user starts the agent in it. When the folder already exists, reuse it. A chat app with no file access (Claude Desktop, claude.ai) has no pack folder: skip it there and in Stage 8.
 
-Work out the client from your own environment; ask only if you can't tell. Take the one matching snippet from [references/clients.md](references/clients.md), filled with the pack name, the real URL and the real token. For Claude Code and Grok, run the command yourself from inside the home folder, so the pack loads there. For other clients, offer to write the config, or hand the snippet over as a human stage.
+Work out the client from your own environment; ask only if you can't tell. Take the one matching snippet from [references/clients.md](references/clients.md), filled with the pack name, the real URL and the real token. For Claude Code and Grok, run the command yourself from inside the pack folder, so the pack loads there. For other clients, offer to write the config, or hand the snippet over as a human stage.
 
 Tell them the key expires at `expires_at`, and that running this skill again with the same pack reuses everything and only mints a new key.
 
-**Done when:** the home folder exists, the pack is added for it, and the user has the expiry time.
+**Done when:** the pack folder exists, the pack is added for it, and the user has the expiry time.
 
 ## Stage 8: First task
 
@@ -119,19 +119,19 @@ Write one starter prompt, 2 to 4 sentences, in its own code block. It fits the u
 
 "If a tool says my account isn't connected, call connect_account for that one connection only, show me the link right away, and wait for me to say I've authorized before you retry that tool. Authorization links expire quickly, so never create links for more than one connection at a time. If I say a link expired, call connect_account again for a fresh one."
 
-Save it in the home folder as `AGENTS.md`: the use case, the tools per connector, the starter prompt and the instruction above. In Claude Code, also add a `CLAUDE.md` holding the line `@AGENTS.md`. Leave the token out of these files.
+Save it in the pack folder as `AGENTS.md`: the use case, the tools per connector, the starter prompt and the instruction above. In Claude Code, also add a `CLAUDE.md` holding the line `@AGENTS.md`. Leave the token out of these files.
 
-Show the wizard summary: environment, connections (reused or created), pack name and URL, home folder path, tool count, key expiry. Leave the token out.
+Show the wizard summary: environment, connections (reused or created), pack name and URL, pack folder path, tool count, key expiry. Leave the token out.
 
 Human stage, the last one: walk the user through the first run in three numbered steps.
 
-1. Open a new terminal window, `cd` into the home folder (give the full path), and start this agent there with its own command. Paste the starter prompt.
+1. Open a new terminal window, `cd` into the pack folder (give the full path), and start this agent there with its own command. Paste the starter prompt.
 2. When a tool asks for an app, open the link and approve it. Each app asks once.
 3. The first result comes back from their own tools. That is a working pack.
 
 End with the Learn more links.
 
-**Done when:** `AGENTS.md` is in the home folder, and the summary, the starter prompt and the three first-run steps are shown. Stop.
+**Done when:** `AGENTS.md` is in the pack folder, and the summary, the starter prompt and the three first-run steps are shown. Stop.
 
 ## Learn more
 
