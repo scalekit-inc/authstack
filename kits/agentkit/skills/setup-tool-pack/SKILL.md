@@ -22,6 +22,7 @@ Run it as a **wizard** in the chat: you lead, the user follows, one stage at a t
 
 - **Agent stages** run quietly: one short line per call, then the next stage.
 - **Human stages** give the user one task: the exact URL, the exact click path, and the word to type back (`continue`). Then wait. For a step in the Scalekit dashboard, find the click path with `search_docs` and give it. If the docs have none, give the URL and the usual steps: sign in, pick the environment, and open the setting by its name.
+- **One agent:** you are the user's agent. Work out which one from your environment, and give only your own commands, menus and file names; other agents stay unmentioned. When no case below names you, give the general step.
 - **Commands for the user:** this session keeps its terminal, so ask the user to open a new terminal window for any command they run. Give the exact command in its own code block, then wait for `continue`.
 - **Stop rule:** when a call fails, show the exact error, explain it in plain words, and stop at that stage.
 - **DEV guard:** every create, update and mint happens in the DEV environment chosen in Stage 1. Re-check the environmentId before each one. A PRD environment is out of bounds even when the user asks; explain why and ask for a DEV one.
@@ -44,12 +45,12 @@ Call `list_environments` and follow the page token to the end.
 
 - **The Scalekit tools ask for sign-in** (human stage): MCP sign-in only signs in to an existing account, so ask first whether they have a Scalekit account.
   - No: send them to https://app.scalekit.com to sign up free, and to finish onboarding until the dashboard shows. That creates their Dev environment.
-  - Then, or if yes: open `/mcp` (Claude Code) or the agent's MCP panel, select `scalekit`, and choose Authenticate. A browser tab opens at auth.scalekit.com; they sign in. Type `continue`.
+  - Then, or if yes: open your MCP server list (`/mcp` in Claude Code), select `scalekit`, and choose Authenticate. A browser tab opens at auth.scalekit.com; they sign in. Type `continue`.
 - **The Scalekit tools are missing** (human stage): the MCP server isn't loaded here. Give the fix for this agent, then stop:
   - Installed but not loaded: restart the agent or reload its plugins, then check again.
-  - Not installed: `npx -y @scalekit-inc/cli setup` in a terminal (it asks which agents), then restart the agent.
-  - Cursor: Settings → Plugins → turn on scalekit-agentkit, then Developer: Reload Window.
-  - Codex: enable agentkit in `/plugins`, run `codex mcp add scalekit --url https://mcp.scalekit.com/`, then restart Codex.
+  - Not installed: `npx -y @scalekit-inc/cli setup` in a new terminal, choosing this agent when it asks, then restart the agent.
+  - You are Cursor: Settings → Plugins → turn on scalekit-agentkit, then Developer: Reload Window.
+  - You are Codex: enable agentkit in `/plugins`, run `codex mcp add scalekit --url https://mcp.scalekit.com/`, then restart Codex.
 - **No environments** (human stage): onboarding isn't finished. Welcome them to AgentKit in one sentence, send them to https://app.scalekit.com to finish onboarding (that creates the Dev environment), and wait for `continue`. Still none after that: their MCP sign-in points to another workspace. Have them clear authentication for `scalekit` in `/mcp`, sign in to the workspace they just onboarded, and type `continue`.
 - **Environments, none of type DEV** (human stage): send them to create one at https://app.scalekit.com (dashboard step).
 - **One DEV environment:** use it and name it. **Several:** list the names and ask.
@@ -117,19 +118,19 @@ Write one starter prompt, 2 to 4 sentences, in its own code block. It fits the u
 
 "If a tool says my account isn't connected, call connect_account for that one connection only, show me the link right away, and wait for me to say I've authorized before you retry that tool. Authorization links expire quickly, so never create links for more than one connection at a time. If I say a link expired, call connect_account again for a fresh one."
 
-Save it in the home folder as `AGENTS.md`: the use case, the tools per connector, the starter prompt and the instruction above. Add a `CLAUDE.md` holding the line `@AGENTS.md`. Leave the token out of both.
+Save it in the home folder as `AGENTS.md`: the use case, the tools per connector, the starter prompt and the instruction above. In Claude Code, also add a `CLAUDE.md` holding the line `@AGENTS.md`. Leave the token out of these files.
 
 Show the wizard summary: environment, connections (reused or created), pack name and URL, home folder path, tool count, key expiry. Leave the token out.
 
 Human stage, the last one: walk the user through the first run in three numbered steps.
 
-1. Open a new terminal window, `cd` into the home folder (give the full path), and start the agent there: `claude`, `codex`, or open the folder in Cursor. Paste the starter prompt.
+1. Open a new terminal window, `cd` into the home folder (give the full path), and start this agent there with its own command. Paste the starter prompt.
 2. When a tool asks for an app, open the link and approve it. Each app asks once.
 3. The first result comes back from their own tools. That is a working pack.
 
 End with the Learn more links.
 
-**Done when:** `AGENTS.md` and `CLAUDE.md` are in the home folder, and the summary, the starter prompt and the three first-run steps are shown. Stop.
+**Done when:** `AGENTS.md` is in the home folder, and the summary, the starter prompt and the three first-run steps are shown. Stop.
 
 ## Learn more
 
