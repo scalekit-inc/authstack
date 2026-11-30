@@ -33,6 +33,7 @@ After `npx @scalekit-inc/cli setup`, English is the normal path. "Setup AgentKit
 | `setup-saaskit` | "setup SaaSKit", "add login to this app" |
 | `integrate-agentkit` | "AgentKit in app code", "connected account", "authorization link" |
 | `integrate-agentkit-host` | "OpenClaw", "Hermes", "clawhub install", "always-on host" |
+| `setup-tool-pack` | "set up a tool pack", "virtual MCP server", pasted scalekit.com/tool-packs prompt |
 | `discover-connectors` | "what connectors", "connector tools" |
 | `expose-agentkit-mcp` | "expose AgentKit over MCP" |
 | `implement-saaskit` | "add SaaSKit login", "callback", "logout" |
