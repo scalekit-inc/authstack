@@ -2,6 +2,13 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
+## Unreleased: agentkit 2.4.1
+
+### Changed
+
+- agentkit: `setup-tool-pack` gives each pack a home folder: a new folder named after the pack inside the current directory, holding an `AGENTS.md` (use case, tools, starter prompt) and a `CLAUDE.md` that imports it. Claude Code registers the pack from inside that folder, and the first run starts there.
+- agentkit: `setup-tool-pack` asks the user to open a new terminal window for any command they run, so the wizard session stays open.
+
 ## Unreleased: agentkit 2.4.0
 
 ### Added

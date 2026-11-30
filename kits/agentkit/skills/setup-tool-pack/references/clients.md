@@ -8,7 +8,7 @@ Fill `<name>`, `<url>` and `<token>` with the pack name, its `mcp_server_url` an
 claude mcp add --transport http <name> <url> --header "Authorization: Bearer <token>"
 ```
 
-Confirm with `/mcp` or `claude mcp list`.
+Run it from inside the home folder: the default local scope ties the pack to that folder. Confirm with `claude mcp list` from the same folder.
 
 ## Claude (claude.ai or Desktop)
 
