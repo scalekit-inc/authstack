@@ -23,7 +23,7 @@ Run it as a **wizard** in the chat: you lead, the user follows, one stage at a t
 - **Agent stages** run quietly: one short line per call, then the next stage.
 - **Human stages** give the user one task: the exact URL, the exact click path, and the word to type back (`continue`). Then wait. For a step in the Scalekit dashboard, find the click path with `search_docs` and give it. If the docs have none, give the URL and the usual steps: sign in, pick the environment, and open the setting by its name.
 - **One agent:** you are the user's agent. Work out which one from your environment, and give only your own commands, menus and file names; other agents stay unmentioned. When no case below names you, give the general step.
-- **Commands for the user:** this session keeps its terminal, so ask the user to open a new terminal window for any command they run. Give the exact command in its own code block, then wait for `continue`.
+- **Separate terminal:** this terminal is running you, so every command the user runs goes in a **separate terminal**. Each time, say "Open a new terminal window and run:", give the exact command in its own code block, and wait for `continue`. Commands you run yourself stay here.
 - **Stop rule:** when a call fails, show the exact error, explain it in plain words, and stop at that stage.
 - **DEV guard:** every create, update and mint happens in the DEV environment chosen in Stage 1. Re-check the environmentId before each one. A PRD environment is out of bounds even when the user asks; explain why and ask for a DEV one.
 - Use only the IDs, names and results that tools return.
@@ -47,10 +47,10 @@ Call `list_environments` and follow the page token to the end.
   - No: send them to https://app.scalekit.com to sign up free, and to finish onboarding until the dashboard shows. That creates their Dev environment.
   - Then, or if yes: open your MCP server list (`/mcp` in Claude Code, `/mcps` in Grok), select `scalekit`, and choose Authenticate (`i` in Grok). A browser tab opens at auth.scalekit.com; they sign in. Type `continue`.
 - **The Scalekit tools are missing** (human stage): the scalekit MCP server isn't loaded here. Add it to this agent, then stop:
-  - Installed but not loaded: restart the agent or reload its plugins, then check again.
+  - Installed but not loaded: the user restarts the agent or reloads its plugins, then pastes the prompt again.
   - You are Cursor: Settings → Plugins → turn on scalekit-agentkit, then Developer: Reload Window.
-  - You are Codex: enable agentkit in `/plugins`, run `codex mcp add scalekit --url https://mcp.scalekit.com/`, then restart Codex.
-  - You are Claude Code or Copilot CLI with nothing installed: `npx -y @scalekit-inc/cli setup`, choosing this agent when it asks, then restart.
+  - You are Codex: enable agentkit in `/plugins`; in a separate terminal, run `codex mcp add scalekit --url https://mcp.scalekit.com/`; then restart Codex.
+  - You are Claude Code or Copilot CLI with nothing installed: in a separate terminal, run `npx -y @scalekit-inc/cli setup` and choose this agent when it asks; then restart.
   - Any other agent (Grok and the rest): add `https://mcp.scalekit.com/` as a remote HTTP MCP server named `scalekit`, the way this agent adds one, from [references/clients.md](references/clients.md). Run the command yourself when you can, show the user what you added, then have them sign in as above.
 - **No environments** (human stage): onboarding isn't finished. Welcome them to AgentKit in one sentence, send them to https://app.scalekit.com to finish onboarding (that creates the Dev environment), and wait for `continue`. Still none after that: their MCP sign-in points to another workspace. Have them clear authentication for `scalekit` in `/mcp`, sign in to the workspace they just onboarded, and type `continue`.
 - **Environments, none of type DEV** (human stage): send them to create one at https://app.scalekit.com (dashboard step).
@@ -125,7 +125,7 @@ Show the wizard summary: environment, connections (reused or created), pack name
 
 Human stage, the last one: walk the user through the first run in three numbered steps.
 
-1. Open a new terminal window, `cd` into the pack folder (give the full path), and start this agent there with its own command. Paste the starter prompt.
+1. Open a separate terminal window, `cd` into the pack folder (give the full path), and start this agent there with its own command. Paste the starter prompt.
 2. When a tool asks for an app, open the link and approve it. Each app asks once.
 3. The first result comes back from their own tools. That is a working pack.
 

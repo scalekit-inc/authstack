@@ -18,9 +18,11 @@ For an agent the Scalekit CLI doesn't set up. The server is `https://mcp.scaleki
   "scalekit": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.scalekit.com/"] }
   ```
 
-Most agents need a restart or a new session to load a new server.
+Any command the user runs here goes in a separate terminal window. Most agents need a restart or a new session to load a new server.
 
 # Tool pack snippets
+
+Commands you can't run yourself go to the user in a separate terminal window, from inside the pack folder.
 
 Fill `<name>`, `<url>` and `<token>` with the pack name, its `mcp_server_url` and the minted token. Give the user only the snippet for their client.
 
