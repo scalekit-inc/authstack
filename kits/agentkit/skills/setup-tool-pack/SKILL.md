@@ -45,12 +45,13 @@ Call `list_environments` and follow the page token to the end.
 
 - **The Scalekit tools ask for sign-in** (human stage): MCP sign-in only signs in to an existing account, so ask first whether they have a Scalekit account.
   - No: send them to https://app.scalekit.com to sign up free, and to finish onboarding until the dashboard shows. That creates their Dev environment.
-  - Then, or if yes: open your MCP server list (`/mcp` in Claude Code), select `scalekit`, and choose Authenticate. A browser tab opens at auth.scalekit.com; they sign in. Type `continue`.
-- **The Scalekit tools are missing** (human stage): the MCP server isn't loaded here. Give the fix for this agent, then stop:
+  - Then, or if yes: open your MCP server list (`/mcp` in Claude Code, `/mcps` in Grok), select `scalekit`, and choose Authenticate (`i` in Grok). A browser tab opens at auth.scalekit.com; they sign in. Type `continue`.
+- **The Scalekit tools are missing** (human stage): the scalekit MCP server isn't loaded here. Add it to this agent, then stop:
   - Installed but not loaded: restart the agent or reload its plugins, then check again.
-  - Not installed: `npx -y @scalekit-inc/cli setup` in a new terminal, choosing this agent when it asks, then restart the agent.
   - You are Cursor: Settings → Plugins → turn on scalekit-agentkit, then Developer: Reload Window.
   - You are Codex: enable agentkit in `/plugins`, run `codex mcp add scalekit --url https://mcp.scalekit.com/`, then restart Codex.
+  - You are Claude Code or Copilot CLI with nothing installed: `npx -y @scalekit-inc/cli setup`, choosing this agent when it asks, then restart.
+  - Any other agent (Grok and the rest): add `https://mcp.scalekit.com/` as a remote HTTP MCP server named `scalekit`, the way this agent adds one, from [references/clients.md](references/clients.md). Run the command yourself when you can, show the user what you added, then have them sign in as above.
 - **No environments** (human stage): onboarding isn't finished. Welcome them to AgentKit in one sentence, send them to https://app.scalekit.com to finish onboarding (that creates the Dev environment), and wait for `continue`. Still none after that: their MCP sign-in points to another workspace. Have them clear authentication for `scalekit` in `/mcp`, sign in to the workspace they just onboarded, and type `continue`.
 - **Environments, none of type DEV** (human stage): send them to create one at https://app.scalekit.com (dashboard step).
 - **One DEV environment:** use it and name it. **Several:** list the names and ask.
@@ -106,7 +107,7 @@ The token is a secret. It appears once, inside the Stage 7 snippet.
 
 The pack gets its own **home folder**: a new folder named after the pack, inside the current directory (`./<pack name>/`). The user starts the agent there to use the pack. When the folder already exists, reuse it. A chat app with no file access (Claude Desktop, claude.ai) has no home folder: skip it there and in Stage 8.
 
-Work out the client from your own environment; ask only if you can't tell. Take the one matching snippet from [references/clients.md](references/clients.md), filled with the pack name, the real URL and the real token. For Claude Code, run `claude mcp add` yourself from inside the home folder, so the pack loads there. For other clients, offer to write the config, or hand the snippet over as a human stage.
+Work out the client from your own environment; ask only if you can't tell. Take the one matching snippet from [references/clients.md](references/clients.md), filled with the pack name, the real URL and the real token. For Claude Code and Grok, run the command yourself from inside the home folder, so the pack loads there. For other clients, offer to write the config, or hand the snippet over as a human stage.
 
 Tell them the key expires at `expires_at`, and that running this skill again with the same pack reuses everything and only mints a new key.
 
