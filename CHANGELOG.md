@@ -2,6 +2,17 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
+## Unreleased: agentkit 2.4.0
+
+### Added
+
+- agentkit: `setup-tool-pack` creates a tool pack through the Scalekit MCP server, adds it to the coding agent, and walks the user to a first result. The Tool Packs page at scalekit.com/tool-packs invokes it.
+- agentkit: **tool pack** is defined in `CONTEXT.md`.
+
+### Changed
+
+- agentkit: `setup-agentkit` points at `setup-tool-pack` for tool packs.
+
 ## 2026-10-28: agentkit 2.3.2, saaskit 2.2.3
 
 ### Added

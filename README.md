@@ -77,6 +77,7 @@ Each kit ships skills. Folder names match skill names.
 |---|---|
 | `setup-agentkit` | Sets up a dashboard connection, env credentials, and a first connector path |
 | `integrate-agentkit` | Creates a connected account, authorizes it, then calls one tool |
+| `setup-tool-pack` | Creates a tool pack (a virtual MCP server with chosen connector tools) via the Scalekit MCP server, adds it to the coding agent, and walks to a first result |
 | `discover-connectors` | Finds connectors, tools, and schemas from the live catalog |
 | `expose-agentkit-mcp` | Exposes AgentKit tools over MCP |
 | `integrate-agentkit-host` | Connects an always-on host such as OpenClaw or Hermes |
