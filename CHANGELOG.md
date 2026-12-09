@@ -6,6 +6,9 @@ AgentKit and SaaSKit are versioned separately and released together. Each releas
 
 ### Changed
 
+- agentkit: `setup-agentkit` writes the three credential names to `.env` with placeholders, and the developer pastes in the values. The agent checks them by counting placeholders, so `SCALEKIT_CLIENT_SECRET` never passes through the chat (Snyk W007).
+- agentkit: `setup-agentkit` points the developer at the install guide when the plugin or CLI is missing, in place of running `npx @scalekit-inc/cli setup -y` (Snyk E004, W013).
+
 - agentkit: `setup-tool-pack` creates a pack folder: a new folder named after the pack, inside the current directory, holding an `AGENTS.md` (use case, tools, starter prompt) and a `CLAUDE.md` that imports it. Claude Code registers the pack from inside that folder, and the first run starts there.
 - agentkit: `setup-tool-pack` tells the user to run every command in a separate terminal window, at each step that has one, so the wizard session stays open.
 - agentkit: `setup-tool-pack` speaks only about the agent it runs in: its own commands, menus and file names, with no steps for other agents.
