@@ -13,56 +13,51 @@ Give this project env credentials, a registered redirect URI, and a first login 
 
 ## Guardrails
 
-- **MUST** wait for dashboard credential values. **MUST NOT** invent them.
-- **MUST** keep `SCALEKIT_REDIRECT_URI` identical to the dashboard Allowed callback URL.
-- **MUST NOT** write login, callback, or session code. Name `implement-saaskit` instead.
+- **Credentials stay with the developer.** The developer pastes credential values into the env file themselves. You write the names, point to the dashboard, and check that values arrived by counting, never by reading them. This keeps `SCALEKIT_CLIENT_SECRET` out of the chat and out of your context.
+- **MUST** keep `SCALEKIT_REDIRECT_URI` identical to the dashboard Allowed callback URL, character for character.
+- Stop at the first login URL: `implement-saaskit` writes the login, callback, and session code.
 
-## Gotchas
+## Step 1 — Write the env names
 
-- Read credentials from `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, and `SCALEKIT_REDIRECT_URI`.
-- `SCALEKIT_REDIRECT_URI` must match an Allowed callback URL in the dashboard, character for character.
-- Default callback is `http://localhost:3000/auth/callback` when the project has no callback path yet.
-- This skill stops at the first login URL. Login, callback, and session code belong to `implement-saaskit`.
-- Wait for the user to supply credentials. Do not invent values.
-
-## Step 1 — Get API credentials
-
-Open [app.scalekit.com](https://app.scalekit.com) → Developers → Settings → API Credentials.
-
-Collect:
+Pick the env file: the project's existing one, else `.env`. When it is missing and a `.env.example` exists, copy `.env.example` to it. Then add each name that is still missing:
 
 ```bash
-SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.com
-SCALEKIT_CLIENT_ID=<from dashboard>
-SCALEKIT_CLIENT_SECRET=<from dashboard>
+SCALEKIT_ENVIRONMENT_URL=<paste from dashboard>
+SCALEKIT_CLIENT_ID=<paste from dashboard>
+SCALEKIT_CLIENT_SECRET=<paste from dashboard>
+SCALEKIT_REDIRECT_URI=
 ```
 
-Self-hosted: use the environment URL and credentials from that admin dashboard.
+Make sure `.gitignore` covers the env file.
 
-**Done when:** the user has those three values from the dashboard.
+**Done when:** all four names are in the env file, and `git check-ignore -q <env file>` exits 0 (or the folder isn't a git repo).
 
-## Step 2 — Register the redirect URI
+## Step 2 — Paste the API credentials
 
-Pick the callback URL. Use the project's existing callback path when it has one. Otherwise use `http://localhost:3000/auth/callback`.
+Tell the developer:
 
-In the dashboard: **Authentication → Redirect URLs → Allowed callback URLs**. Add that exact URL.
+1. Open [app.scalekit.com](https://app.scalekit.com) → **Developers → Settings → API Credentials**. Self-hosted: use that admin dashboard.
+2. Copy the **Environment URL** and **Client ID** into `SCALEKIT_ENVIRONMENT_URL` and `SCALEKIT_CLIENT_ID` in the env file.
+3. Under **Client secrets**, click **Generate new secret**. It is shown once: paste it into `SCALEKIT_CLIENT_SECRET` straight away, and save. Lines copied from `.env.example` may hold sample values; replace those too.
+4. Type `continue`.
 
-Set `SCALEKIT_REDIRECT_URI` to the same string.
+Then check without printing any value (the commands say `.env`; use the env file from Step 1). With a `.env.example` in the folder, count the Scalekit credential lines that differ from it:
 
-**Done when:** the dashboard lists the URL, and `SCALEKIT_REDIRECT_URI` matches it exactly.
-
-## Step 3 — Write project env
-
-```sh
-SCALEKIT_ENVIRONMENT_URL=<your-environment-url>
-SCALEKIT_CLIENT_ID=<your-client-id>
-SCALEKIT_CLIENT_SECRET=<your-client-secret>
-SCALEKIT_REDIRECT_URI=<your-callback-url>
+```bash
+diff <(grep -E '^SCALEKIT_(ENVIRONMENT_URL|CLIENT_ID|CLIENT_SECRET)=' .env.example) <(grep -E '^SCALEKIT_(ENVIRONMENT_URL|CLIENT_ID|CLIENT_SECRET)=' .env) | grep -c '^>'
 ```
 
-Put these in the project's env file. Keep secrets out of source.
+Without one, count the placeholders left: `grep -c '<paste from dashboard>' .env`.
 
-**Done when:** the env file contains all four names.
+**Done when:** the first count is `3`, or the placeholder count is `0`, and `grep -cE '^SCALEKIT_(ENVIRONMENT_URL|CLIENT_ID|CLIENT_SECRET)=.+' .env` prints `3`. Otherwise, name the line that still needs a value and repeat this step.
+
+## Step 3 — Register the redirect URI
+
+Pick the callback URL: the project's existing callback path when it has one, else `http://localhost:3000/auth/callback`.
+
+Tell the developer to add that exact URL in the dashboard under **Authentication → Redirect URLs → Allowed callback URLs**, then type `continue`. Write the same string into `SCALEKIT_REDIRECT_URI`; it is not a secret.
+
+**Done when:** the developer has confirmed the dashboard lists the URL, and `SCALEKIT_REDIRECT_URI` in the env file matches it exactly.
 
 ## Step 4 — Produce the first login URL
 
