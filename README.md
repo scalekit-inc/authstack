@@ -103,7 +103,7 @@ Each kit ships skills. Folder names match skill names.
 
 ### Router: [`skills/setup-scalekit/`](./skills/setup-scalekit/)
 
-`setup-scalekit` installs Scalekit and picks a kit. It installs through the CLI and `npx skills add`. The Cursor plugins do not include it.
+`setup-scalekit` installs Scalekit and picks a kit. It gives the developer the CLI or `npx skills add` command to run in their own terminal, then checks the plugin is there. The Cursor plugins do not include it.
 
 ## Resources
 
