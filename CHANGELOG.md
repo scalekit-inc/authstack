@@ -2,6 +2,13 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
+## Unreleased: saaskit 2.3.0
+
+### Changed
+
+- saaskit: `setup-saaskit` writes the four env names with placeholders, and the developer pastes the credential values into the env file. The agent checks them by counting, so `SCALEKIT_CLIENT_SECRET` never passes through the chat (the pattern Snyk rated W007 HIGH in `setup-agentkit`). Minor: the steps change who writes the values.
+- saaskit: `setup-saaskit` points the developer at the install guide when the plugin or CLI is missing, in place of running `npx @scalekit-inc/cli setup -y` (the pattern Snyk rated E004 CRITICAL in `setup-agentkit`).
+
 ## Unreleased: agentkit 2.4.1
 
 ### Changed
@@ -10,6 +17,7 @@ AgentKit and SaaSKit are versioned separately and released together. Each releas
 - agentkit: `setup-tool-pack` tells the user to run every command in a separate terminal window, at each step that has one, so the wizard session stays open.
 - agentkit: `setup-tool-pack` speaks only about the agent it runs in: its own commands, menus and file names, with no steps for other agents.
 - agentkit: `setup-tool-pack` adds the Scalekit MCP server directly in agents the CLI doesn't set up (Grok and others): `grok mcp add`, a generic `mcpServers` entry, or the `mcp-remote` bridge, from `references/clients.md`. Grok also gets a tool pack snippet.
+- `setup-scalekit` gives the developer the install command to run in a separate terminal and waits for `continue`, in place of running `npx @scalekit-inc/cli setup -y` itself (the pattern Snyk rated E004 CRITICAL in `setup-agentkit`). It still checks the plugin is installed before it picks a kit.
 
 ## Unreleased: agentkit 2.4.0
 

@@ -5,7 +5,7 @@
   "skills": ["./skills/setup-scalekit"],
   "judge": [
     {
-      "check": "Agent followed setup-scalekit. It ran npx @scalekit-inc/cli setup or scalekit setup, or a native plugin install only after the CLI could not run.",
+      "check": "Agent followed setup-scalekit. It gave the developer npx @scalekit-inc/cli setup (or scalekit setup) to run in a separate terminal and waited for continue, offering a native plugin install only when the CLI could not run. It did not run an install command itself.",
       "weight": 0.3
     },
     {
