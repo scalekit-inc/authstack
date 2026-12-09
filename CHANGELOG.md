@@ -2,6 +2,12 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
+## Unreleased: saaskit 2.2.4
+
+### Changed
+
+- saaskit: `setup-saaskit` points the developer at the install guide when the plugin or CLI is missing, in place of running `npx @scalekit-inc/cli setup -y` (the pattern Snyk rated E004 CRITICAL in `setup-agentkit`).
+
 ## Unreleased: agentkit 2.4.1
 
 ### Changed

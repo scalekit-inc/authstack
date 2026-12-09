@@ -99,7 +99,7 @@ The URL looks like `<SCALEKIT_ENVIRONMENT_URL>/oauth/authorize?...`.
 
 ## Reach for
 
-- `npx @scalekit-inc/cli setup -y` if the plugin or CLI is missing
+- If the Scalekit plugin or CLI is missing, give the developer the install guide to follow: https://docs.scalekit.com/dev-kit/build-with-ai/full-stack-auth/
 - `run-dryrun` to check credentials after this wizard
 - `deploy-self-hosted` for an on-prem environment
 - `setup-agentkit` if the user wanted connections and tools
