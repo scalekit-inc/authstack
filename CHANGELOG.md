@@ -6,6 +6,7 @@ AgentKit and SaaSKit are versioned separately and released together. Each releas
 
 ### Changed
 
+- agentkit: `setup-agentkit` runs as a five-stage wizard, like `setup-tool-pack`: each reply opens with `Stage N of 5`, and each human stage is one dashboard task with its click path, ending in `continue`. When the folder holds a complete example (an `AGENTS.md` with a Connection Name table), it walks the developer through that example's connections and hands back to its run steps. Connections stay a dashboard step for the developer.
 - agentkit: `setup-agentkit` writes the three credential names to `.env` with placeholders, and the developer pastes in the values. The agent checks them by counting placeholders, so `SCALEKIT_CLIENT_SECRET` never passes through the chat (Snyk W007).
 - agentkit: `setup-agentkit` points the developer at the install guide when the plugin or CLI is missing, in place of running `npx @scalekit-inc/cli setup -y` (Snyk E004, W013).
 
