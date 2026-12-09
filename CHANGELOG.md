@@ -2,10 +2,11 @@
 
 AgentKit and SaaSKit are versioned separately and released together. Each release is tagged per kit: `agentkit-vX.Y.Z` and `saaskit-vX.Y.Z`. Versions follow the table in [AGENTS.md](./AGENTS.md#semver).
 
-## Unreleased: saaskit 2.2.4
+## Unreleased: saaskit 2.3.0
 
 ### Changed
 
+- saaskit: `setup-saaskit` writes the four env names with placeholders, and the developer pastes the credential values into the env file. The agent checks them by counting, so `SCALEKIT_CLIENT_SECRET` never passes through the chat (the pattern Snyk rated W007 HIGH in `setup-agentkit`). Minor: the steps change who writes the values.
 - saaskit: `setup-saaskit` points the developer at the install guide when the plugin or CLI is missing, in place of running `npx @scalekit-inc/cli setup -y` (the pattern Snyk rated E004 CRITICAL in `setup-agentkit`).
 
 ## Unreleased: agentkit 2.4.1

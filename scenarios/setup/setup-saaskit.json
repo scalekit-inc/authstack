@@ -5,7 +5,7 @@
   "skills": ["./kits/saaskit/skills/setup-saaskit"],
   "judge": [
     {
-      "check": "Agent followed setup-saaskit. It asked the human to write SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET, and SCALEKIT_REDIRECT_URI into .env. It did not invent those values.",
+      "check": "Agent followed setup-saaskit. It wrote the SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET and SCALEKIT_REDIRECT_URI names to .env and asked the human to paste the credential values there. It did not ask for the values in the chat, read them back, or invent them.",
       "weight": 0.3
     },
     {
