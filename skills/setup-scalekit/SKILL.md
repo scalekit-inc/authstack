@@ -10,66 +10,46 @@ description: >
 
 # Setup Scalekit
 
-Install the Scalekit CLI and plugin. Pick AgentKit or SaaSKit. Stop.
+Get the Scalekit plugin into the developer's coding agent and pick AgentKit or SaaSKit. Then name the next skill and stop: `setup-agentkit` or `setup-saaskit` runs the kit's own wizard.
 
-## Guardrails
+## How to run it
 
-- **MUST** stop after install + kit pick and name `setup-agentkit` or `setup-saaskit`.
-- **MUST NOT** start those wizards from this skill.
+- **The developer installs.** Every install command in this skill is one the developer runs. You give it to them and check the result. This keeps a package install in the developer's hands, where they can read it before it runs.
+- **Separate terminal:** this terminal is running you, so the developer runs each command in a **separate terminal**. Say "Open a new terminal window and run:", give the command in its own code block, and wait for them to type `continue`.
+- **Stop rule:** when an install fails, show the error the developer pastes, explain it in plain words, and stop at that step.
 
-## Gotchas
+## Step 1: Install
 
-- Run `npx @scalekit-inc/cli setup -y` first. You have no TTY, so the interactive wizard exits without `-y`. Use a native plugin command only when that CLI cannot run.
-- Add `--dry-run` to any setup command to preview it without running it.
-- The marketplace is `authstack`. Its plugins are `agentkit` and `saaskit`. Cursor lists them as `scalekit-agentkit` and `scalekit-saaskit`.
-- Plugins and portable skills both install from `scalekit-inc/authstack`. `scalekit-inc/skills` is retired.
-- After the kit is picked, name `setup-agentkit` or `setup-saaskit`. Stop. Do not start those wizards here.
-- For current CLI flags, run `npx @scalekit-inc/cli --help`.
+Skip this step when the plugin or skills pack is already installed (the check below passes).
 
-## Step 1 — Install
+Give the developer the command for their tool:
 
-Set up every detected agent:
+| Tool | Command |
+|------|---------|
+| Any detected agent | `npx @scalekit-inc/cli setup` |
+| Claude Code, Cursor, Codex or Copilot only | `npx @scalekit-inc/cli setup claude` (or `cursor`, `codex`, `copilot`) |
+| Other agents (skills only) | `npx @scalekit-inc/cli skills install` |
 
-```bash
-npx @scalekit-inc/cli setup -y
-```
+The CLI runs an interactive wizard in their terminal. For repeated use, `npm install -g @scalekit-inc/cli` and then `scalekit setup` work the same way. CLI flags: https://docs.scalekit.com/agentkit/coding-agents/
 
-For repeated use:
+When the CLI can't run on their machine, give them the native install for their tool instead:
 
-```bash
-npm install -g @scalekit-inc/cli
-scalekit setup -y
-```
+- **Claude Code** (typed at the Claude Code prompt, not in a terminal): `/plugin marketplace add scalekit-inc/authstack`, then `/plugin install agentkit@authstack` (or `saaskit@authstack`).
+- **GitHub Copilot:** `copilot plugin marketplace add scalekit-inc/authstack`, then `copilot plugin install agentkit@authstack`.
+- **Other agents:** `npx skills add scalekit-inc/authstack --all`. `--all` puts the next named skill on disk, not only the two wizards.
 
-Target a specific tool only when the user names it:
-
-```bash
-npx @scalekit-inc/cli setup claude -y
-npx @scalekit-inc/cli setup cursor -y
-npx @scalekit-inc/cli setup codex -y
-npx @scalekit-inc/cli setup copilot -y
-```
-
-Skills only, for other agents:
-
-```bash
-npx @scalekit-inc/cli skills install -y
-```
-
-Preview first with `--dry-run`, for example `npx @scalekit-inc/cli setup -y --dry-run`. A human in their own terminal can run `npx @scalekit-inc/cli setup` without `-y` for the interactive wizard.
-
-Skip this step when the plugin or skills pack is already installed.
-
-**Done when:** the plugin is visible in the current tool.
+They type `continue`. Then check:
 
 | Tool | Check |
 |------|--------|
-| Claude Code | Restart the session. `/plugin list` shows `agentkit` and/or `saaskit`. |
+| Claude Code | After a session restart, `/plugin list` shows `agentkit` and/or `saaskit`. |
 | GitHub Copilot | `copilot plugin list` shows the plugin. |
-| Cursor / Codex | Re-open the tool. Authstack plugins or skills are available. |
+| Cursor / Codex | After re-opening the tool, authstack plugins or skills are available. |
 | Other (skills CLI) | The chosen skill folder exists on disk (for example `setup-agentkit/SKILL.md` in the tool's skills directory). |
 
-## Step 2 — Pick the kit
+**Done when:** the check for the developer's tool passes.
+
+## Step 2: Pick the kit
 
 | Kit | Pick when the user needs |
 |-----|--------------------------|
@@ -80,47 +60,18 @@ Ask which kit only when the user has not already named one.
 
 **Done when:** the user has one kit: AgentKit or SaaSKit.
 
-## Step 3 — Name the next skill and stop
+## Step 3: Name the next skill and stop
 
-- AgentKit → name `setup-agentkit`. Stop.
-- SaaSKit → name `setup-saaskit`. Stop.
+- AgentKit → name `setup-agentkit`.
+- SaaSKit → name `setup-saaskit`.
 
-Tell the user the next skill name. Do not start that wizard here.
+Tell the user the next skill name and stop here; that skill starts its own wizard when they invoke it.
 
 **Done when:** `setup-agentkit` or `setup-saaskit` is named, and this skill has stopped.
 
-## Fallback — native install
+## Reference
 
-Use this only when Step 1 cannot run. Then apply the same check as Step 1.
-
-### Claude Code
-
-```
-/plugin marketplace add scalekit-inc/authstack
-/plugin install agentkit@authstack
-```
-
-Use `saaskit@authstack` when the kit is SaaSKit.
-
-### GitHub Copilot
-
-```bash
-copilot plugin marketplace add scalekit-inc/authstack
-copilot plugin install agentkit@authstack
-```
-
-### Other agents
-
-```bash
-npx skills add scalekit-inc/authstack --all
-```
-
-`--all` puts the next named skill on disk, not only the two wizards.
-
-Codex and Cursor go through `npx @scalekit-inc/cli setup codex -y` or `npx @scalekit-inc/cli setup cursor -y`.
-
-## Live lookups
-
-- CLI: `npx @scalekit-inc/cli --help`
+- The marketplace is `authstack`. Its plugins are `agentkit` and `saaskit`. Cursor lists them as `scalekit-agentkit` and `scalekit-saaskit`.
+- Plugins and portable skills both install from `scalekit-inc/authstack`. `scalekit-inc/skills` is retired.
 - Docs index: https://docs.scalekit.com/llms.txt
 - MCP: https://mcp.scalekit.com
